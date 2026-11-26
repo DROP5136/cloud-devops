@@ -8,7 +8,8 @@ def main() -> int:
         print("Usage: python calculator.py <add|subtract|multiply|divide> <number> <number>")
         return 2
 
-    operation = sys.argv[1].lower()
+    choice = sys.argv[1].lower()
+    operation = {"plus": "add", "minus": "subtract", "times": "multiply", "over": "divide"}.get(choice, choice)
     if operation not in {"add", "subtract", "multiply", "divide"}:
         print("Error: operation must be add, subtract, multiply, or divide.")
         return 2

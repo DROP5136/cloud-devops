@@ -9,7 +9,11 @@ def main() -> int:
         return 2
 
     choice = sys.argv[1].lower()
-    operation = {"+": "add", "-": "subtract", "*": "multiply", "/": "divide"}.get(choice, choice)
+    aliases = {
+        "+": "add", "-": "subtract", "*": "multiply", "/": "divide",
+        "plus": "add", "minus": "subtract", "times": "multiply", "over": "divide",
+    }
+    operation = aliases.get(choice, choice)
     if operation not in {"add", "subtract", "multiply", "divide"}:
         print("Error: operation must be add, subtract, multiply, or divide.")
         return 2
